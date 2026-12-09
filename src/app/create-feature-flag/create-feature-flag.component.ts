@@ -18,7 +18,7 @@ import { MondayService } from "../services/monday-service";
   selector: "configcat-monday-create-feature-flag",
   templateUrl: "./create-feature-flag.component.html",
   styleUrls: ["./create-feature-flag.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CreateFeatureFlagComponent],
 })
 export class CreateLinkFeatureFlagComponent implements OnInit {
@@ -27,6 +27,18 @@ export class CreateLinkFeatureFlagComponent implements OnInit {
   private readonly router = inject(Router);
 
   loading = true;
+
+  readonly customize: ICustomizeCreateFeatureFlag = {
+    ...DEFAULT_CUSTOMIZE_CREATE_FEATURE_FLAG,
+    createButtonLabel: "Create and link",
+    cancelButtonLabel: "Go back",
+    targetSectionHeader: "Select the target location in ConfigCat",
+    targetSectionDescription: "The feature flag will be created under the following product and config in ConfigCat.",
+    flagSectionHeader: "Set feature flag properties",
+    flagSectionDescription: "The feature flag will be created with the following properties in ConfigCat.",
+    linkSectionHeader: "Link ConfigCat environment",
+    linkSectionDescription: "This monday item will be linked to the following environment in ConfigCat. So it will display/set the feature flag value in that environment.",
+  };
 
   authorizationParameters!: AuthorizationParameters | null;
   SettingTypeEnum = SettingType;
@@ -101,17 +113,4 @@ export class CreateLinkFeatureFlagComponent implements OnInit {
     void this.router.navigate(["/authorize"]);
   }
 
-  getCustomize(): ICustomizeCreateFeatureFlag {
-    return {
-      ...DEFAULT_CUSTOMIZE_CREATE_FEATURE_FLAG,
-      createButtonLabel: "Create and link",
-      cancelButtonLabel: "Go back",
-      targetSectionHeader: "Select the target location in ConfigCat",
-      targetSectionDescription: "The feature flag will be created under the following product and config in ConfigCat.",
-      flagSectionHeader: "Set feature flag properties",
-      flagSectionDescription: "The feature flag will be created with the following properties in ConfigCat.",
-      linkSectionHeader: "Link ConfigCat environment",
-      linkSectionDescription: "This monday item will be linked to the following environment in ConfigCat. So it will display/set the feature flag value in that environment.",
-    };
-  }
 }
