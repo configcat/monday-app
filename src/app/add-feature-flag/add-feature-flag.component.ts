@@ -18,7 +18,7 @@ import { MondayService } from "../services/monday-service";
   selector: "configcat-monday-add-feature-flag",
   templateUrl: "./add-feature-flag.component.html",
   styleUrls: ["./add-feature-flag.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LinkFeatureFlagComponent, LoaderComponent],
 })
 export class AddFeatureFlagComponent implements OnInit {
@@ -27,6 +27,13 @@ export class AddFeatureFlagComponent implements OnInit {
   private readonly router = inject(Router);
 
   loading = true;
+
+  readonly customize: ICustomizeLinkFeatureFlag = {
+    ...DEFAULT_CUSTOMIZE_LINK_FEATURE_FLAG,
+    hideCancelButton: false,
+    addButtonLabel: "Link",
+    cancelButtonLabel: "Go back",
+  };
 
   authorizationParameters!: AuthorizationParameters | null;
   ErrorHandler = ErrorHandler;
@@ -100,7 +107,4 @@ export class AddFeatureFlagComponent implements OnInit {
     void this.router.navigate(["/authorize"]);
   }
 
-  getCustomize(): ICustomizeLinkFeatureFlag {
-    return { ...DEFAULT_CUSTOMIZE_LINK_FEATURE_FLAG, hideCancelButton: false, addButtonLabel: "Link", cancelButtonLabel: "Go back" };
-  }
 }
