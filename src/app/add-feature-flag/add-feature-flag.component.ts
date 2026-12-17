@@ -18,7 +18,7 @@ import { MondayService } from "../services/monday-service";
   selector: "configcat-monday-add-feature-flag",
   templateUrl: "./add-feature-flag.component.html",
   styleUrls: ["./add-feature-flag.component.scss"],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [LinkFeatureFlagComponent, LoaderComponent],
 })
 export class AddFeatureFlagComponent implements OnInit {
