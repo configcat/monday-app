@@ -30,6 +30,7 @@ ConfigCat Feature Flags monday app key features:
 - Turn features On / Off right from a linked item on your monday board.
 - Add targeting or percentage rules for your feature flags
 - View linked monday items in ConfigCat dashboard and jump to the item directly.
+- Propose or schedule Feature Flag changes with the Approval Flow & Scheduled Changes feature.
 
 **Categories:**
 Integrations, Software development
