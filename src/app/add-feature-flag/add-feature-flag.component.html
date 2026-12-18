@@ -8,7 +8,7 @@
   }
   @if (!loading) {
     <app-link-feature-flag
-      [customize]="getCustomize()"
+      [customize]="customize"
       [basicAuthUsername]="authorizationParameters!.basicAuthUsername"
       [basicAuthPassword]="authorizationParameters!.basicAuthPassword"
       (cancelInitiated)="cancel()"

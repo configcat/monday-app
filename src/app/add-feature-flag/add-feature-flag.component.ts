@@ -28,6 +28,13 @@ export class AddFeatureFlagComponent implements OnInit {
 
   loading = true;
 
+  readonly customize: ICustomizeLinkFeatureFlag = {
+    ...DEFAULT_CUSTOMIZE_LINK_FEATURE_FLAG,
+    hideCancelButton: false,
+    addButtonLabel: "Link",
+    cancelButtonLabel: "Go back",
+  };
+
   authorizationParameters!: AuthorizationParameters | null;
   ErrorHandler = ErrorHandler;
 
@@ -100,7 +107,4 @@ export class AddFeatureFlagComponent implements OnInit {
     void this.router.navigate(["/authorize"]);
   }
 
-  getCustomize(): ICustomizeLinkFeatureFlag {
-    return { ...DEFAULT_CUSTOMIZE_LINK_FEATURE_FLAG, hideCancelButton: false, addButtonLabel: "Link", cancelButtonLabel: "Go back" };
-  }
 }
